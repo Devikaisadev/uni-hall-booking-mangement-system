@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="result-container">
+
+    {% if status == "success" %}
+        <h2 class="success">✅ BOOKING CONFIRMED</h2>
+        <p>Your hall has been successfully booked.</p>
+
+        <div class="details">
+            <p><b>Event:</b> {{ event }}</p>
+            <p><b>Date:</b> {{ date }}</p>
+            <p><b>Time:</b> {{ start }} - {{ end }}</p>
+        </div>
+
+    {% elif status == "error" %}
+        <h2 class="error">❌ ALREADY BOOKED</h2>
+        <p>This hall is already booked for the selected time slot.</p>
+    {% endif %}
+
+    <br>
+    <a href="/" class="btn">GO BACK HOME</a>
+
+</div>
+
+{% endblock %}

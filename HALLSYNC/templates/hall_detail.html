@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hall Slots</title>
+
+    <style>
+        .slot {
+            display: inline-block;
+            padding: 15px;
+            margin: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .available { background: green; }
+        .booked { background: red; }
+    </style>
+</head>
+
+<body>
+
+<h1>Select Slot</h1>
+
+{% for slot in slots %}
+    {% if slot in booked_slots %}
+        <div class="slot booked">{{ slot }}</div>
+    {% else %}
+        <form method="POST" action="/book" style="display:inline;">
+            <input type="hidden" name="hall_id" value="{{ hall_id }}">
+            <input type="hidden" name="date" value="2026-05-02">
+            <input type="hidden" name="start_time" value="{{ slot }}">
+            <input type="hidden" name="end_time" value="{{ slot }}">
+            
+            <button class="slot available">{{ slot }}</button>
+        </form>
+    {% endif %}
+{% endfor %}
+
+</body>
+</html>

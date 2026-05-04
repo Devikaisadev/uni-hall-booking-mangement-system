@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>PROFILE</h2>
+
+<div class="card">
+
+    <div class="card-left">
+        {{ user.name[0]|upper }} <br>
+        {{ user.name }}
+    </div>
+
+    <div class="card-right">
+        <p><b>NAME:</b> {{ user.name }}</p>
+        <p><b>EMAIL:</b> {{ user.email }}</p>
+        <p><b>ROLE:</b> {{ user.role }}</p>
+        <p><b>CLUB:</b> {{ user.club_name }}</p>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>HALLS / SMART CLASS</h2>
+
+{% for hall in halls %}
+<div class="card">
+
+    <!-- LEFT BOX -->
+    <div class="card-left">
+        {{ hall[1] }}
+    </div>
+
+    <!-- RIGHT BOX -->
+    <div class="card-right">
+
+        <p><b>Capacity:</b> {{ hall[2] }}</p>
+        <p><b>Type:</b> Smart Classroom</p>
+
+        {% if session.get("user_id") and session.get("role") == "president" %}
+            <a href="/book/{{ hall[0] }}" class="book-btn">BOOK</a>
+            <a href="/hall/{{ hall[0] }}" class="book-btn">VIEW</a>
+        {% else %}
+            <p class="note">Login as president to book</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!--<div class="card">
+    <h3>{{ hall.name }}</h3>
+    <p>Capacity: {{ hall.capacity }}</p>
+
+    {% if session.get('user') %}
+        <a href="#" class="btn">Book</a>
+    {% else %}
+        <p style="color:red;">Login to book</p>
+    {% endif %}
+</div>
+-->
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HallSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">HALLSYNC</div>
+
+    <div class="nav-box">
+        {% if session.get("user_id") %}
+            <a href="/logout" class="btn">LOGOUT</a>
+        {% else %}
+            <a href="/register" class="btn">REGISTER</a>
+            <a href="/login" class="btn">LOGIN</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="tabs">
+
+    {% if session.get("user_id") %}
+        <!-- 🔐 LOGGED-IN NAVBAR -->
+        <a href="/" class="tab {% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="/halls" class="tab {% if '/halls' in request.path %}active{% endif %}">Halls</a>
+        <a href="/profile" class="tab {% if '/profile' in request.path %}active{% endif %}">Profile</a>
+
+
+    {% else %}
+        <!-- 🔓 NORMAL NAVBAR -->
+        <a href="/" class="tab {% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="/halls" class="tab {% if '/halls' in request.path %}active{% endif %}">Halls</a>
+        
+    {% endif %}
+
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+        <h3>G.H Raisoni College of Engineering and Management</h3>
+        <p>Hingna Wadi ,Nagpur,Maharashtra</p>  
+        <p>📞 +91 xxx00 | 📧 info@.raisoni.net</p>
+    </div>
+</footer>
+
+</body>
+</html>

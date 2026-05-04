@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>BOOK HALL</h2>
+
+    <form method="POST">
+
+        <input type="text" name="event_name" placeholder="Event Name" required><br>
+
+        <input type="date" name="date" required><br>
+
+        <label>Start Time</label>
+        <input type="time" name="start_time" required><br>
+
+        <label>End Time</label>
+        <input type="time" name="end_time" required><br>
+
+        <button type="submit">CONFIRM BOOKING</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

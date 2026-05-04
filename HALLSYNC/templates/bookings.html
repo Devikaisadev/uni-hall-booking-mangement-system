@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Prebooked Halls</h2>
+
+{% for b in bookings %}
+    <div>
+        <h3>{{ b[0] }}</h3>
+        <p>Event: {{ b[1] }}</p>
+        <p>Dept: {{ b[2] }}</p>
+        <p>Date: {{ b[3] }}</p>
+        <p>Time: {{ b[4] }} - {{ b[5] }}</p>
+        <p>Booked By: {{ b[6] }} ({{ b[7] }})</p>
+    </div>
+    <hr>
+{% endfor %}
+
+{% endblock %}

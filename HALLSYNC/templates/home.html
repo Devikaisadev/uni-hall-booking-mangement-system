@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>PREBOOKED HALLS</h2>
+
+{% if bookings %}
+    {% for b in bookings %}
+    <div class="card">
+
+        <div class="card-left">
+            {{ b[0] }}
+        </div>
+
+        <div class="card-right">
+            DATE: {{ b[3] }} |
+            TIME: {{ b[4] }} - {{ b[5] }} |
+            By: {{ b[7] }} |
+            EVENT: {{ b[1] }}
+        </div>
+
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No bookings yet</p>
+{% endif %}
+
+{% endblock %}

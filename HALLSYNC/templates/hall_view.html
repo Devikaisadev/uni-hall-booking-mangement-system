@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="view-container">
+
+    <div class="hall-header">
+        <h2>{{ hall[1] }}</h2>
+        <p class="capacity">Capacity: {{ hall[2] }}</p>
+        
+    </div>
+
+    
+
+    <h3 class="section-title">Bookings</h3>
+
+    {% if bookings %}
+        {% for b in bookings %}
+        <div class="booking-card">
+            <div class="booking-left">
+                {{ b[0] }}
+            </div>
+
+            <div class="booking-right">
+                <p><b>Date:</b> {{ b[1] }}</p>
+                <p><b>Time:</b> {{ b[2] }} - {{ b[3] }}</p>
+                <p><b>Department:</b> {{ b[4] }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-booking">No bookings yet</p>
+    {% endif %}
+<div class="hall-image-box">
+<p>{{ hall[5] }}</p>
+        {% if hall[5] %}
+        <img src="{{ url_for('static', filename='images/halls/' + hall[5]) }}"
+             class="hall-img-large">
+        {% endif %}
+
+    </div>
+    <a href="/" class="back-btn">← Back</a>
+
+</div>
+
+{% endblock %}
